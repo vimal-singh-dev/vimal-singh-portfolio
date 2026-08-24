@@ -14,7 +14,7 @@ export const INITIAL_RESUME_DATA: ResumeData = {
     objective: 'Seeking an internship in Software Development, Cloud or DevOps to apply my skills and gain practical industry experience.',
     summary: 'Motivated IT student passionate about software development, cloud computing and DevOps concepts. Open to internship opportunities where I can grow and contribute to real-world projects.',
     email: 'cvimal144@gmail.com',
-    phone: '9569944197',
+    phone: '95699XXXXX',
     location: 'Kanpur, India',
     githubUrl: 'https://github.com/vimal-singh-dev',
     linkedinUrl: 'https://linkedin.com/in/vimal-singh-it',
