@@ -58,10 +58,8 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
   onOpenDetails,
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
-  const [rotateX, setRotateX] = useState(0);
-  const [rotateY, setRotateY] = useState(0);
-  const [glarePos, setGlarePos] = useState({ x: 50, y: 50, opacity: 0 });
-  const [isHovered, setIsHovered] = useState(false);
+  const glareRef = useRef<HTMLDivElement>(null);
+  const rafRef = useRef<number | null>(null);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!cardRef.current) return;
@@ -71,28 +69,35 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
 
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
-
-    const rX = ((y - centerY) / centerY) * -5;
-    const rY = ((x - centerX) / centerX) * 5;
-
-    setRotateX(rX);
-    setRotateY(rY);
-
+    const rX = ((y - centerY) / centerY) * -4.5;
+    const rY = ((x - centerX) / centerX) * 4.5;
     const glareX = (x / rect.width) * 100;
     const glareY = (y / rect.height) * 100;
-    setGlarePos({ x: glareX, y: glareY, opacity: 0.12 });
+
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      if (cardRef.current) {
+        cardRef.current.style.transform = `perspective(1000px) rotateX(${rX}deg) rotateY(${rY}deg) translateY(-4px)`;
+      }
+      if (glareRef.current) {
+        glareRef.current.style.background = `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(245, 242, 235, 0.12) 0%, transparent 65%)`;
+        glareRef.current.style.opacity = '1';
+      }
+    });
   };
 
   const handleMouseEnter = () => {
-    setIsHovered(true);
     audioManager.playTone(300 + index * 45, 'sine', 0.05);
   };
 
   const handleMouseLeave = () => {
-    setIsHovered(false);
-    setRotateX(0);
-    setRotateY(0);
-    setGlarePos(prev => ({ ...prev, opacity: 0 }));
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    if (cardRef.current) {
+      cardRef.current.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+    }
+    if (glareRef.current) {
+      glareRef.current.style.opacity = '0';
+    }
   };
 
   const formattedIndex = String(index + 1).padStart(2, '0');
@@ -105,23 +110,21 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
         <motion.div
           initial={{ 
             opacity: 0, 
-            x: isEven ? 40 : -40, 
-            filter: 'blur(10px)',
+            x: isEven ? 30 : -30, 
             scale: 0.98 
           }}
           whileInView={{ 
             opacity: 1, 
             x: 0, 
-            filter: 'blur(0px)',
             scale: 1 
           }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.75, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.45, delay: 0.04, ease: [0.16, 1, 0.3, 1] }}
           className={`relative z-20 ${
             isEven ? 'lg:col-start-2 lg:pl-10' : 'lg:col-start-1 lg:pr-10'
           } pl-12 lg:pl-0`}
         >
-          {/* Card Container with 3D Tilt */}
+          {/* Card Container with 3D Tilt (Zero React re-renders) */}
           <div
             ref={cardRef}
             onMouseMove={handleMouseMove}
@@ -132,18 +135,16 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
               onOpenDetails(project);
             }}
             style={{
-              transform: `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(${isHovered ? -4 : 0}px)`,
-              transition: isHovered ? 'transform 0.1s ease-out' : 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)'
+              transform: 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)',
+              transition: 'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)',
             }}
-            className="group relative rounded-3xl bg-[#171513]/90 border border-[#2b2723] hover:border-[#c26747]/60 p-6 sm:p-8 flex flex-col justify-between backdrop-blur-md shadow-xl hover:shadow-2xl hover:shadow-[#c26747]/10 transition-colors cursor-pointer overflow-hidden"
+            className="group relative rounded-3xl bg-[#171513]/95 border border-[#2b2723] hover:border-[#c26747]/60 p-6 sm:p-8 flex flex-col justify-between shadow-xl hover:shadow-2xl hover:shadow-[#c26747]/10 transition-colors cursor-pointer overflow-hidden will-change-transform"
             data-cursor="inspect"
           >
             {/* Dynamic Interactive Glare Reflection */}
             <div
-              className="absolute inset-0 pointer-events-none transition-opacity duration-300 rounded-3xl"
-              style={{
-                background: `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(245, 242, 235, ${glarePos.opacity}) 0%, transparent 65%)`,
-              }}
+              ref={glareRef}
+              className="absolute inset-0 pointer-events-none transition-opacity duration-200 rounded-3xl opacity-0"
             />
 
             {/* Subtle Corner Glow on Hover */}
@@ -229,10 +230,10 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
 
         {/* Opposite Info / Narrative Column (Desktop Only) */}
         <motion.div
-          initial={{ opacity: 0, x: isEven ? -30 : 30, filter: 'blur(8px)' }}
-          whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.65, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ opacity: 0, x: isEven ? -24 : 24 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
           className={`hidden lg:flex flex-col justify-center ${
             isEven ? 'lg:col-start-1 lg:text-right lg:pr-10' : 'lg:col-start-2 lg:text-left lg:pl-10'
           }`}

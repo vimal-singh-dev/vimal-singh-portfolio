@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
 */
 
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { 
   Sparkles, 
@@ -43,31 +43,30 @@ import FluidBackground from './components/FluidBackground';
 import InteractiveCursor from './components/InteractiveCursor';
 import SkillsGrid from './components/SkillsGrid';
 import ProjectTimeline from './components/ProjectTimeline';
-import ProjectModal from './components/ProjectModal';
-import ClassicResumeView from './components/ClassicResumeView';
 import ContactPortal from './components/ContactPortal';
 import GlowCard from './components/GlowCard';
 import TypewriterRole from './components/TypewriterRole';
-import AIChat from './components/AIChat';
 
-// Artistic Staggered Blur-In Variants
+const ProjectModal = lazy(() => import('./components/ProjectModal'));
+const ClassicResumeView = lazy(() => import('./components/ClassicResumeView'));
+const AIChat = lazy(() => import('./components/AIChat'));
+
+// GPU-composited Section Reveal Variants (no expensive filter: blur passes)
 const sectionRevealVariants = {
   hidden: { 
     opacity: 0, 
-    y: 36, 
-    filter: 'blur(12px)',
-    scale: 0.985
+    y: 24,
+    scale: 0.99
   },
   visible: { 
     opacity: 1, 
     y: 0, 
-    filter: 'blur(0px)',
     scale: 1,
     transition: { 
-      duration: 0.85, 
+      duration: 0.45, 
       ease: [0.16, 1, 0.3, 1],
-      staggerChildren: 0.12,
-      delayChildren: 0.05
+      staggerChildren: 0.08,
+      delayChildren: 0.02
     }
   }
 };
@@ -75,15 +74,13 @@ const sectionRevealVariants = {
 const sectionHeaderVariants = {
   hidden: { 
     opacity: 0, 
-    y: 28,
-    filter: 'blur(10px)'
+    y: 18
   },
   visible: { 
     opacity: 1, 
     y: 0,
-    filter: 'blur(0px)',
     transition: { 
-      duration: 0.75, 
+      duration: 0.4, 
       ease: [0.16, 1, 0.3, 1] 
     }
   }
@@ -94,8 +91,8 @@ const cardStaggerContainer = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.12,
-      delayChildren: 0.08,
+      staggerChildren: 0.08,
+      delayChildren: 0.04,
     }
   }
 };
@@ -103,17 +100,15 @@ const cardStaggerContainer = {
 const cardStaggerItem = {
   hidden: { 
     opacity: 0, 
-    y: 28, 
-    filter: 'blur(10px)',
-    scale: 0.97
+    y: 18, 
+    scale: 0.98
   },
   visible: {
     opacity: 1,
     y: 0,
-    filter: 'blur(0px)',
     scale: 1,
     transition: { 
-      duration: 0.65, 
+      duration: 0.38, 
       ease: [0.16, 1, 0.3, 1] 
     }
   }
@@ -180,7 +175,9 @@ const App: React.FC = () => {
       <FluidBackground />
 
       {/* AI Resume Assistant */}
-      <AIChat />
+      <Suspense fallback={null}>
+        <AIChat />
+      </Suspense>
 
       {/* Navigation Header */}
       <header className="fixed top-0 left-0 right-0 z-40 bg-[#0e0d0c]/85 backdrop-blur-md border-b border-[#24201c] transition-all">
@@ -345,10 +342,12 @@ const App: React.FC = () => {
       {/* VIEW SWITCHER */}
       {viewMode === 'resume' ? (
         <div className="pt-24 min-h-screen">
-          <ClassicResumeView
-            data={resumeData}
-            onBackTo3D={() => setViewMode('immersive')}
-          />
+          <Suspense fallback={null}>
+            <ClassicResumeView
+              data={resumeData}
+              onBackTo3D={() => setViewMode('immersive')}
+            />
+          </Suspense>
         </div>
       ) : (
         /* SIMPLE ARTISTIC PORTFOLIO WITH STAGGERED BLUR-IN REVEAL TRANSITIONS */
@@ -789,10 +788,12 @@ const App: React.FC = () => {
       )}
 
       {/* Project Modal */}
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
+      <Suspense fallback={null}>
+        <ProjectModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
+      </Suspense>
 
       {/* Footer */}
       <footer className="border-t border-[#24201c] bg-[#0c0b0a] py-10 px-4 sm:px-6 text-center text-xs font-mono text-[#8c8273] relative z-20">
