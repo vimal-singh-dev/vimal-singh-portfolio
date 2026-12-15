@@ -17,7 +17,7 @@ const FluidBackground: React.FC = () => {
   const twilightOpacity = useTransform(scrollYProgress, [0.12, 0.38, 1], [0, 0.92, 1]);
 
   return (
-    <div className="fixed inset-0 -z-10 overflow-hidden bg-[#0b0d1e] pointer-events-none select-none">
+    <div className="fixed inset-0 z-0 overflow-hidden bg-[#0b0d1e] pointer-events-none select-none">
       {/* ==================== SCENE 1: SUNSET MOUNTAIN HERO ==================== */}
       <motion.div
         style={{ opacity: heroOpacity }}
@@ -231,15 +231,15 @@ const FluidBackground: React.FC = () => {
         </svg>
       </motion.div>
 
-      {/* Left-side Readability Scrim so portfolio text stays crisp */}
+      {/* Subtle Left-side Readability Scrim (keeps right-side mountains & traveler vivid) */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(90deg, rgba(10,11,24,0.82) 0%, rgba(10,11,24,0.52) 48%, rgba(10,11,24,0.22) 100%)',
+            'linear-gradient(90deg, rgba(10,11,24,0.62) 0%, rgba(10,11,24,0.28) 48%, rgba(10,11,24,0.04) 100%)',
         }}
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0a0b18]/45 via-transparent to-[#0a0b18]/85" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0a0b18]/25 via-transparent to-[#0a0b18]/65" />
     </div>
   );
 };

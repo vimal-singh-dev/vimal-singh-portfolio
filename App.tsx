@@ -488,7 +488,7 @@ const App: React.FC = () => {
                   hoverOpacity={0.22}
                   whileHover={{ y: -4 }}
                   transition={{ duration: 0.3 }}
-                  className="rounded-3xl bg-[#171513]/90 border border-[#2b2723] hover:border-[#c26747]/60 backdrop-blur-md shadow-2xl p-7 md:p-9 space-y-6 relative overflow-hidden transition-colors"
+                  className="rounded-3xl bg-[#14131c]/75 border border-[#3a3347]/80 hover:border-[#c26747]/60 backdrop-blur-md shadow-2xl p-7 md:p-9 space-y-6 relative overflow-hidden transition-colors"
                 >
                   {/* Card Header */}
                   <div className="flex items-center justify-between border-b border-[#24201c] pb-4 text-xs font-mono text-[#8c8273] relative z-10">
