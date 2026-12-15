@@ -15,11 +15,11 @@ interface TypewriterRoleProps {
 }
 
 const DEFAULT_ROLES = [
-  'B.Tech Information Technology',
-  'Aspiring Software Developer',
-  'Cloud Computing & DevOps Explorer',
-  'Python & Backend Engineer',
-  'Systems & Forensics Enthusiast'
+  'Full-Stack & AI/ML Engineer',
+  'Java 21 + Spring Boot + Next.js',
+  'Edge Computer Vision Builder',
+  'Forensics & Cloud Architect',
+  'B.Tech IT (2023–2027)'
 ];
 
 export const TypewriterRole: React.FC<TypewriterRoleProps> = ({

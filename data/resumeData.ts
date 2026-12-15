@@ -1,29 +1,29 @@
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
-*/
+ */
 
 import { ResumeData } from '../types';
 
 export const INITIAL_RESUME_DATA: ResumeData = {
   personalInfo: {
     name: 'VIMAL SINGH',
-    role: 'B.Tech Information Technology',
+    role: 'Full-Stack & AI/ML Engineer',
     college: 'CSJMU Kanpur',
-    tagline: 'Motivated IT student passionate about software development, cloud computing and DevOps concepts.',
-    objective: 'Seeking an internship in Software Development, Cloud or DevOps to apply my skills and gain practical industry experience.',
-    summary: 'Motivated IT student passionate about software development, cloud computing and DevOps concepts. Open to internship opportunities where I can grow and contribute to real-world projects.',
+    tagline: 'Building clinical AI systems, Java 21 + Next.js SaaS platforms, edge computer vision, and forensic security tools.',
+    objective: 'Seeking Software Engineering, AI/ML, or Cloud/DevOps internships to build high-impact production systems.',
+    summary: 'B.Tech Information Technology student (2023–2027) engineering dual-stream deep learning platforms, enterprise Java 21 + Spring Boot monoliths, edge YOLOv8 vision apps, and defense-grade data sanitization tools.',
     email: 'cvimal144@gmail.com',
     phone: '95699XXXXX',
     location: 'Kanpur, India',
     githubUrl: 'https://github.com/vimal-singh-dev',
     linkedinUrl: 'https://linkedin.com/in/vimal-singh-it',
-    portfolioUrl: 'https://github.com/vimal-singh-dev',
-    status: 'Open to Internship Opportunities',
+    portfolioUrl: 'https://vimal-singh-portfolio.vercel.app',
+    status: 'Open to Software, AI & Cloud Roles',
     strengths: [
-      'Quick learner with strong ownership mindset',
-      'Good communication and teamwork',
-      'Problem-solving and analytical thinking'
+      'End-to-end system ownership from model/DB design to deployment',
+      'Strong foundation in Java, Python, TypeScript, and Cloud/DevOps',
+      'Rapid prototyping and collaborative engineering in hackathons'
     ]
   },
   skills: [
@@ -33,16 +33,32 @@ export const INITIAL_RESUME_DATA: ResumeData = {
       name: 'Python',
       category: 'Languages',
       color: '#3b82f6',
-      tags: ['Core Python', 'Scripting', 'Problem Solving'],
-      description: 'Core language for scripting, backend automation, digital forensics, and algorithmic problem solving.'
+      tags: ['Python 3.13', 'Deep Learning', 'FastAPI', 'Scripting'],
+      description: 'Primary language for PyTorch AI/ML pipelines, FastAPI microservices, computer vision, and forensic tooling.'
     },
     {
       id: 'java',
-      name: 'Java',
+      name: 'Java 21',
       category: 'Languages',
       color: '#f59e0b',
-      tags: ['OOP', 'Core Java', 'Spring (Basics)'],
-      description: 'Object-oriented programming, data structures, robust backend logic, and Java Spring concepts.'
+      tags: ['Java 21 LTS', 'Spring Boot 3.4', 'Modular Monoliths'],
+      description: 'Enterprise backend engineering with Java 21, Spring Boot 3.4, PostgreSQL, and clean domain-driven architecture.'
+    },
+    {
+      id: 'typescript',
+      name: 'TypeScript',
+      category: 'Languages',
+      color: '#6366f1',
+      tags: ['Strict Typing', 'Next.js 15', 'React 19'],
+      description: 'Type-safe full-stack web engineering across Next.js App Router, React, WebSockets, and interactive canvas UIs.'
+    },
+    {
+      id: 'javascript',
+      name: 'JavaScript',
+      category: 'Languages',
+      color: '#eab308',
+      tags: ['ES6+', 'WebGPU / Wasm', 'IndexedDB'],
+      description: 'Browser-side edge inference, PWA offline queues, real-time WebRTC/Socket.io, and responsive web applications.'
     },
     {
       id: 'cpp',
@@ -52,40 +68,49 @@ export const INITIAL_RESUME_DATA: ResumeData = {
       tags: ['Data Structures', 'Algorithms', 'STL'],
       description: 'High-performance computing, memory fundamentals, Standard Template Library (STL), and competitive DSA.'
     },
+    // AI / ML
     {
-      id: 'javascript',
-      name: 'JavaScript',
-      category: 'Languages',
-      color: '#eab308',
-      tags: ['ES6+', 'DOM', 'Async/Await'],
-      description: 'Dynamic scripting, asynchronous event handling, DOM manipulation, and modern web application logic.'
+      id: 'pytorch-onnx',
+      name: 'PyTorch & ONNX Runtime',
+      category: 'AI / ML',
+      color: '#ee4c2c',
+      tags: ['EfficientNet-B3', 'Bi-LSTM', 'LSTM Autoencoder', 'ONNX'],
+      description: 'Training hybrid CNN-RNN architectures, temporal attention models, anomaly detectors, and CPU/Web ONNX serving.'
     },
     {
-      id: 'typescript',
-      name: 'TypeScript',
-      category: 'Languages',
-      color: '#6366f1',
-      tags: ['Static Typing', 'Interfaces', 'Modern TS'],
-      description: 'Strict type safety, custom interfaces, scalable architecture, and maintainable frontend/backend codebases.'
+      id: 'yolov8-opencv',
+      name: 'YOLOv8 & OpenCV',
+      category: 'AI / ML',
+      color: '#00e5ff',
+      tags: ['Object Detection', 'ONNX Web', 'Grad-CAM', 'Privacy Blurring'],
+      description: 'Real-time client-side edge computer vision via WebGPU/Wasm, explainable Grad-CAM overlays, and image sanitization.'
     },
     // Web
     {
-      id: 'html-css',
-      name: 'HTML & CSS',
+      id: 'nextjs-react',
+      name: 'Next.js 15 & React 19',
       category: 'Web',
-      color: '#ec4899',
-      tags: ['Semantic HTML', 'Responsive CSS', 'Flexbox/Grid'],
-      description: 'Semantic markup structure, modern responsive design, Flexbox, Grid, and cross-browser visual styling.'
+      color: '#38bdf8',
+      tags: ['App Router', 'TailwindCSS', 'React Konva', 'Three.js'],
+      description: 'Modern interactive frontends, drag-and-drop floor-plan designers, 3D visuals, and responsive dashboards.'
     },
     {
-      id: 'rest-apis',
-      name: 'REST APIs',
+      id: 'fastapi-spring',
+      name: 'FastAPI & Spring Boot',
       category: 'Web',
       color: '#10b981',
-      tags: ['API Integration', 'JSON', 'Endpoints'],
-      description: 'RESTful architecture, HTTP request lifecycles, JSON payload serialization, and client-server integration.'
+      tags: ['REST APIs', 'WebSockets', 'OpenAPI', 'Auth'],
+      description: 'High-throughput REST and WebSocket APIs backed by PostgreSQL, SQLite, and structured observability.'
     },
     // Cloud / DevOps
+    {
+      id: 'docker',
+      name: 'Docker & Compose',
+      category: 'Cloud & DevOps',
+      color: '#0ea5e9',
+      tags: ['Containers', 'Multi-Service', 'Nginx', 'SeaweedFS'],
+      description: 'Multi-container orchestration with Nginx reverse proxies, S3-compatible storage, and reproducible builds.'
+    },
     {
       id: 'aws',
       name: 'AWS (EC2, IAM, S3, Lambda, VPC)',
@@ -95,109 +120,138 @@ export const INITIAL_RESUME_DATA: ResumeData = {
       description: 'Cloud infrastructure provisioning, secure IAM permissions, S3 object storage, and serverless Lambda functions.'
     },
     {
+      id: 'postgresql',
+      name: 'PostgreSQL 16 & Observability',
+      category: 'Cloud & DevOps',
+      color: '#8b5cf6',
+      tags: ['PostgreSQL', 'btree_gist', 'Prometheus', 'Grafana'],
+      description: 'Exclusion constraints for conflict-free scheduling, immutable ledgers, and Prometheus/Grafana metrics.'
+    },
+    {
       id: 'linux',
-      name: 'Linux',
+      name: 'Linux & Bash',
       category: 'Cloud & DevOps',
       color: '#a855f7',
-      tags: ['CLI Commands', 'File Permissions', 'Environment Config'],
-      description: 'Unix shell administration, file permissions, environment variables, daemon management, and system operations.'
-    },
-    {
-      id: 'docker',
-      name: 'Docker (Basics)',
-      category: 'Cloud & DevOps',
-      color: '#0ea5e9',
-      tags: ['Containers', 'Images', 'Dockerfiles'],
-      description: 'Containerization principles, Dockerfile creation, image building, and isolated application runtime environments.'
-    },
-    {
-      id: 'git',
-      name: 'Git',
-      category: 'Cloud & DevOps',
-      color: '#ef4444',
-      tags: ['Version Control', 'Branching', 'Commits'],
-      description: 'Distributed version control, atomic commits, feature branching, merging strategies, and source code management.'
-    },
-    {
-      id: 'bash',
-      name: 'Bash Scripting',
-      category: 'Cloud & DevOps',
-      color: '#14b8a6',
-      tags: ['Automation', 'Shell Scripts', 'CLI'],
-      description: 'Shell script automation, command pipeline chaining, routine cron tasks, and operational terminal workflows.'
+      tags: ['Shell Scripting', 'Permissions', 'CLI Automation'],
+      description: 'Unix shell administration, environment configuration, daemon management, and automated terminal workflows.'
     },
     // Tools
     {
-      id: 'vscode',
-      name: 'VS Code',
+      id: 'git',
+      name: 'Git & GitHub Actions',
       category: 'Tools',
-      color: '#0284c7',
-      tags: ['Code Editing', 'Extensions', 'Debugging'],
-      description: 'Primary IDE workflow with integrated terminal, debugging tools, linters, and productivity extensions.'
-    },
-    {
-      id: 'github',
-      name: 'GitHub',
-      category: 'Tools',
-      color: '#cbd5e1',
-      tags: ['Repositories', 'Collaboration', 'Open Source'],
-      description: 'Remote repository hosting, issue tracking, pull request reviews, and GitHub Actions CI/CD workflows.'
+      color: '#ef4444',
+      tags: ['CI/CD', 'Version Control', 'Branching'],
+      description: 'Distributed version control, automated CI pipelines, pull request workflows, and release management.'
     },
     {
       id: 'postman',
-      name: 'Postman',
+      name: 'Postman & Swagger',
       category: 'Tools',
       color: '#ff6c37',
-      tags: ['API Testing', 'Collections', 'HTTP Requests'],
-      description: 'API endpoint validation, automated request suites, response debugging, and environment variables testing.'
+      tags: ['API Testing', 'OpenAPI', 'WebSockets'],
+      description: 'API endpoint validation, OpenAPI documentation verification, and client-server contract testing.'
     }
   ],
   projects: [
     {
-      id: 'habit-tracker',
-      title: 'Habit Tracker App',
-      category: 'Productivity',
-      description: 'Productivity tool for habit management and streak tracking.',
-      details: 'Designed to help users establish daily habits, track continuous streaks, and monitor personal productivity routines.',
-      tags: ['JavaScript', 'Web', 'HTML/CSS', 'Productivity'],
-      modelType: 'cyber-cube',
-      githubUrl: 'https://github.com/vimal-singh-dev/habit-tracker-version-2.git'
+      id: 'embryology-ai',
+      title: 'Embryology AI & Incubator Monitor',
+      category: 'AI & Computer Vision',
+      description: 'Dual-stream hybrid CNN–Bi-LSTM & LSTM Autoencoder clinical decision support system for IVF blastocyst grading and incubator safety.',
+      details: 'Combines an EfficientNet-B3 + 2-layer Bi-LSTM + Additive Temporal Attention model (Focal Loss, Grad-CAM) with an unsupervised LSTM Autoencoder for 10-second incubator telemetry anomaly detection, served via FastAPI, WebSockets, ONNX Runtime, SQLite, and Docker.',
+      tags: ['Python 3.13', 'PyTorch', 'ONNX Runtime', 'FastAPI', 'WebSockets', 'Docker'],
+      modelType: 'neural-sphere',
+      githubUrl: 'https://github.com/vimal-singh-dev/BTP-Project'
     },
     {
-      id: 'ufdr-analyzer',
-      title: 'UFDR Analyzer',
-      category: 'Forensics & Analysis',
-      description: 'Forensic tool to extract and format UFDR report insights.',
-      details: 'A forensic utility engineered to parse and extract valuable investigative insights and data reports from UFDR (Universal Forensic Extraction Device Report) files.',
-      tags: ['Python', 'Forensics', 'Data Extraction', 'Analysis'],
+      id: 'zerotrace',
+      title: 'ZeroTrace® — Forensic & Sanitization',
+      category: 'Forensics & Security',
+      description: 'Integrated defense-grade data sanitization & forensic file recovery platform (NTRO SIH26149).',
+      details: 'Combines cryptographic wiping engines and Windows desktop tooling with a real-time React 19 + Vite 7 + GSAP web dashboard backed by Python FastAPI.',
+      tags: ['Python 3.11', 'FastAPI', 'React 19', 'Vite 7', 'TailwindCSS v4', 'GSAP'],
       modelType: 'quantum-core',
-      githubUrl: 'https://github.com/vimal-singh-dev/ufdr_analyzer.git'
+      githubUrl: 'https://github.com/vimal-singh-dev/zerotrace',
+      liveUrl: 'https://zerotrace-gamma.vercel.app'
+    },
+    {
+      id: 'studyzone',
+      title: 'StudyZone Management System',
+      category: 'Full-Stack & SaaS',
+      description: 'Operations platform for private study libraries with interactive floor-plan design, shift-aware seat allocations, and QR attendance.',
+      details: 'Engineered with Java 21 + Spring Boot 3.4 + Next.js 15 + PostgreSQL 16. Features a React Konva room builder, PostgreSQL btree_gist shift exclusion constraints, ZXing/PDFBox CR80 QR cards, and an immutable financial ledger.',
+      tags: ['Java 21', 'Spring Boot 3.4', 'Next.js 15', 'PostgreSQL 16', 'React Konva'],
+      modelType: 'spatial-prism',
+      githubUrl: 'https://github.com/vimal-singh-dev/StudyZone-Management-System'
+    },
+    {
+      id: 'libraryos',
+      title: 'LibraryOS — Enterprise Monolith',
+      category: 'Full-Stack & SaaS',
+      description: 'Multi-branch enterprise Library Management System built as a Java 21 + Spring Boot 3.4 modular monolith paired with Next.js.',
+      details: 'Containerized with Docker Compose including Nginx reverse proxy, SeaweedFS S3-compatible object storage, Mailpit dev SMTP, and Prometheus + Grafana observability.',
+      tags: ['Java 21', 'Spring Boot 3.4', 'Next.js', 'Docker', 'Prometheus', 'Grafana'],
+      modelType: 'cyber-cube',
+      githubUrl: 'https://github.com/vimal-singh-dev/library-management-system-'
+    },
+    {
+      id: 'roadguard-ai',
+      title: 'RoadGuard AI — Pothole Detection',
+      category: 'AI & Computer Vision',
+      description: 'Edge-inference road damage & pothole detection platform running YOLOv8 directly in the browser.',
+      details: 'Executes YOLOv8 client-side via ONNX Runtime Web (WebGPU/Wasm), buffers reports offline with IndexedDB PWA sync, blurs faces with OpenCV, deduplicates within 10m, and dispatches alerts on a Leaflet authority portal.',
+      tags: ['YOLOv8', 'ONNX Runtime Web', 'OpenCV', 'IndexedDB PWA', 'Leaflet'],
+      modelType: 'hologram-torus',
+      githubUrl: 'https://github.com/vimal-singh-dev/pothole-detection'
     },
     {
       id: 'greenwipe',
-      title: 'GreenWipe',
-      category: 'Security & Utilities',
-      description: 'Secure data wiping project.',
-      details: 'A security-focused utility designed for secure and irreversible data wiping and disk sanitization.',
-      tags: ['Security', 'Python / Scripting', 'Linux', 'Data Sanitization'],
+      title: 'GreenWipe — Verifiable Data Erasure',
+      category: 'Forensics & Security',
+      description: 'Secure, eco-friendly master-slave data erasure with real-time blockchain verification & carbon impact tracking.',
+      details: 'Provides AI-guided sanitization workflows, tamper-evident blockchain-anchored audit certificates, and environmental impact metrics.',
+      tags: ['Security', 'Blockchain Verification', 'AI Guidance', 'Vercel'],
       modelType: 'neural-sphere',
-      githubUrl: 'https://github.com/vimal-singh-dev/GreenWipe--Data-Wiping-.git'
+      githubUrl: 'https://github.com/vimal-singh-dev/GreenWipe--Data-Wiping-',
+      liveUrl: 'https://greenwipe.vercel.app/'
+    },
+    {
+      id: 'orenexus',
+      title: 'OreNexus — Manganese Intelligence',
+      category: 'AI & Computer Vision',
+      description: 'Autonomous manganese reserve & production intelligence platform (Ministry of Steel & MOIL).',
+      details: 'Combines AI/ML and satellite/space technology insights in an interactive React 18 + Vite + Tailwind + GSAP dashboard.',
+      tags: ['React 18', 'Vite', 'TailwindCSS', 'GSAP', 'Space Tech'],
+      modelType: 'spatial-prism',
+      githubUrl: 'https://github.com/vimal-singh-dev/OreNexus',
+      liveUrl: 'https://ore-nexus.vercel.app'
+    },
+    {
+      id: 'codecollab',
+      title: 'CodeCollab — Real-Time IDE',
+      category: 'Productivity',
+      description: 'Real-time collaborative code editor with WebRTC video/audio chat and multi-language code execution.',
+      details: 'Built with Next.js 14, TypeScript, Monaco Editor, Zustand, Express, Socket.io, and SimplePeer WebRTC for synchronized multi-cursor coding rooms.',
+      tags: ['Next.js 14', 'TypeScript', 'Socket.io', 'WebRTC', 'Monaco Editor'],
+      modelType: 'cyber-cube',
+      githubUrl: 'https://github.com/vimal-singh-dev/codecollab'
     }
   ],
   certifications: [
     {
       id: 'cert-1',
-      title: 'AWS Solutions Architecture Virtual Experience',
+      title: 'AWS Solutions Architecture Job Simulation',
       issuer: 'Forage'
     },
     {
       id: 'cert-2',
-      title: 'Web Development with Java Spring',
-      issuer: 'MindLuster'
+      title: 'DevOps Pre-requisite Course',
+      issuer: 'KodeKloud'
     },
     {
       id: 'cert-3',
-      title: 'Digital Strategy & Photo Editing',
+      title: 'Web Development with Java Spring',
       issuer: 'MindLuster'
     }
   ],
@@ -224,8 +278,8 @@ export const INITIAL_RESUME_DATA: ResumeData = {
     }
   ],
   strengths: [
-    'Quick learner with strong ownership mindset',
-    'Good communication and teamwork',
-    'Problem-solving and analytical thinking'
+    'End-to-end system ownership from model & DB design to deployment',
+    'Strong foundation in Java, Python, TypeScript, and Cloud/DevOps',
+    'Rapid prototyping and collaborative engineering in hackathons'
   ]
 };

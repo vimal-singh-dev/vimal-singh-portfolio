@@ -29,12 +29,14 @@ interface ProjectTimelineProps {
 // Category Icons
 const getProjectCategoryIcon = (category: string) => {
   switch (category) {
+    case 'AI & Computer Vision':
+      return <Cpu className="w-4 h-4 text-[#00e5ff]" />;
+    case 'Full-Stack & SaaS':
+      return <Layers className="w-4 h-4 text-[#a855f7]" />;
+    case 'Forensics & Security':
+      return <ShieldCheck className="w-4 h-4 text-[#81b29a]" />;
     case 'Productivity':
       return <Workflow className="w-4 h-4 text-[#e9c46a]" />;
-    case 'Forensics & Analysis':
-      return <Terminal className="w-4 h-4 text-[#06b6d4]" />;
-    case 'Security & Utilities':
-      return <ShieldCheck className="w-4 h-4 text-[#81b29a]" />;
     default:
       return <Box className="w-4 h-4 text-[#c26747]" />;
   }

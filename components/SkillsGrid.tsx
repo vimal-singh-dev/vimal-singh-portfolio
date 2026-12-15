@@ -26,13 +26,15 @@ interface SkillsGridProps {
   skills: SkillItem[];
 }
 
-const CATEGORIES = ['All', 'Languages', 'Web', 'Cloud & DevOps', 'Tools'];
+const CATEGORIES = ['All', 'Languages', 'AI / ML', 'Web', 'Cloud & DevOps', 'Tools'];
 
 // Helper to get specialized category icon
 const getCategoryIcon = (category: string, className: string = 'w-4 h-4') => {
   switch (category) {
     case 'Languages':
       return <Code2 className={className} />;
+    case 'AI / ML':
+      return <Cpu className={className} />;
     case 'Web':
       return <Globe className={className} />;
     case 'Cloud & DevOps':

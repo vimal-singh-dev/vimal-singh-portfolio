@@ -5,7 +5,7 @@
 
 import React, { useEffect } from 'react';
 import { ProjectItem } from '../types';
-import { X, Github, ArrowUpRight, BookOpen, Layers, Terminal, ShieldCheck, Box, Workflow } from 'lucide-react';
+import { X, Github, Globe, ArrowUpRight, BookOpen, Layers, Cpu, ShieldCheck, Box, Workflow } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { audioManager } from '../services/audioService';
 
@@ -16,12 +16,14 @@ interface ProjectModalProps {
 
 const getCategoryIcon = (category: string) => {
   switch (category) {
+    case 'AI & Computer Vision':
+      return <Cpu className="w-3.5 h-3.5 text-[#00e5ff]" />;
+    case 'Full-Stack & SaaS':
+      return <Layers className="w-3.5 h-3.5 text-[#a855f7]" />;
+    case 'Forensics & Security':
+      return <ShieldCheck className="w-3.5 h-3.5 text-[#81b29a]" />;
     case 'Productivity':
       return <Workflow className="w-3.5 h-3.5 text-[#e9c46a]" />;
-    case 'Forensics & Analysis':
-      return <Terminal className="w-3.5 h-3.5 text-[#06b6d4]" />;
-    case 'Security & Utilities':
-      return <ShieldCheck className="w-3.5 h-3.5 text-[#81b29a]" />;
     default:
       return <Box className="w-3.5 h-3.5 text-[#c26747]" />;
   }
@@ -178,29 +180,48 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
               </motion.div>
 
               {/* Footer Actions */}
-              {project.githubUrl && (
+              {(project.githubUrl || project.liveUrl) && (
                 <motion.div
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.26, duration: 0.35 }}
-                  className="pt-4 border-t border-[#26221f] flex items-center justify-between"
+                  className="pt-4 border-t border-[#26221f] flex flex-wrap items-center justify-between gap-3"
                 >
                   <span className="text-xs font-mono text-[#8c8273]">
-                    Source Code Repository
+                    Project Links
                   </span>
-                  <motion.a
-                    whileHover={{ scale: 1.03, y: -1 }}
-                    whileTap={{ scale: 0.97 }}
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-4 py-2.5 rounded-xl bg-[#221f1c] hover:bg-[#2b2723] text-[#f5f2eb] text-xs font-mono font-semibold flex items-center gap-2 border border-[#38322c] hover:border-[#c26747]/60 shadow-lg shadow-black/40 transition-all cursor-pointer"
-                    data-cursor="launch"
-                  >
-                    <Github className="w-4 h-4" />
-                    <span>Explore on GitHub</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#c26747]" />
-                  </motion.a>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    {project.liveUrl && (
+                      <motion.a
+                        whileHover={{ scale: 1.03, y: -1 }}
+                        whileTap={{ scale: 0.97 }}
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-4 py-2.5 rounded-xl bg-[#c26747]/20 hover:bg-[#c26747]/30 text-[#f5f2eb] text-xs font-mono font-semibold flex items-center gap-2 border border-[#c26747]/50 shadow-lg shadow-black/40 transition-all cursor-pointer"
+                        data-cursor="launch"
+                      >
+                        <Globe className="w-4 h-4 text-[#e9c46a]" />
+                        <span>Live Demo</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-[#e9c46a]" />
+                      </motion.a>
+                    )}
+                    {project.githubUrl && (
+                      <motion.a
+                        whileHover={{ scale: 1.03, y: -1 }}
+                        whileTap={{ scale: 0.97 }}
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-4 py-2.5 rounded-xl bg-[#221f1c] hover:bg-[#2b2723] text-[#f5f2eb] text-xs font-mono font-semibold flex items-center gap-2 border border-[#38322c] hover:border-[#c26747]/60 shadow-lg shadow-black/40 transition-all cursor-pointer"
+                        data-cursor="launch"
+                      >
+                        <Github className="w-4 h-4" />
+                        <span>Explore on GitHub</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-[#c26747]" />
+                      </motion.a>
+                    )}
+                  </div>
                 </motion.div>
               )}
             </div>

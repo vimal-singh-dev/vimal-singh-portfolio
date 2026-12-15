@@ -23,7 +23,7 @@ export interface PersonalInfo {
 export interface SkillItem {
   id: string;
   name: string;
-  category: 'Languages' | 'Web' | 'Cloud & DevOps' | 'Tools';
+  category: 'Languages' | 'AI / ML' | 'Web' | 'Cloud & DevOps' | 'Tools';
   color: string;
   tags?: string[];
   description?: string;
@@ -32,12 +32,13 @@ export interface SkillItem {
 export interface ProjectItem {
   id: string;
   title: string;
-  category: 'Productivity' | 'Forensics & Analysis' | 'Security & Utilities';
+  category: 'AI & Computer Vision' | 'Full-Stack & SaaS' | 'Forensics & Security' | 'Productivity';
   description: string;
   details?: string;
   tags: string[];
   modelType: 'cyber-cube' | 'hologram-torus' | 'neural-sphere' | 'spatial-prism' | 'quantum-core';
   githubUrl?: string;
+  liveUrl?: string;
 }
 
 export interface EducationItem {

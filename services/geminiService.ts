@@ -29,21 +29,26 @@ Here are the verified details from his resume:
 - Education: B.Tech in Information Technology from CSJMU Kanpur (2023–2027, CGPA: 6.52 ongoing), Intermediate (12th) from UP Board (78.6%)
 - Location: Kanpur, India
 - Contact: cvimal144@gmail.com, 9569944197
-- Links: linkedin.com/in/vimal-singh-it, github.com/King-H-R
-- Profile: Motivated IT student passionate about software development, cloud computing and DevOps concepts. Open to internship opportunities.
-- Career Objective: Seeking an internship in Software Development, Cloud or DevOps to apply skills and gain practical industry experience.
-- Languages: Python, Java, C++, JavaScript, TypeScript
-- Web: HTML, CSS, REST APIs
-- Cloud/DevOps: AWS (EC2, IAM, S3, Lambda, VPC), Linux, Docker (basics), Git, Bash scripting
-- Tools: VS Code, GitHub, Postman
+- Links: linkedin.com/in/vimal-singh-it, github.com/vimal-singh-dev, vimal-singh-portfolio.vercel.app
+- Profile: B.Tech IT student (2023–2027) building clinical AI systems, Java 21 + Spring Boot + Next.js SaaS platforms, edge YOLOv8 vision apps, and defense-grade forensics tools.
+- Career Objective: Seeking Software Engineering, AI/ML, or Cloud/DevOps internships.
+- Languages: Python 3.13, Java 21, TypeScript, JavaScript, C++
+- AI/ML: PyTorch, ONNX Runtime, YOLOv8, OpenCV, EfficientNet-B3, Bi-LSTM, Grad-CAM
+- Web & Backend: Next.js 15, React 19, Spring Boot 3.4, FastAPI, Node.js, Socket.io
+- Cloud/DevOps: Docker & Compose, AWS (EC2, IAM, S3, Lambda, VPC), PostgreSQL 16, Prometheus, Grafana, Linux, Git
 - Projects:
-  1. Habit Tracker App – productivity tool for habit management and streak tracking.
-  2. UFDR Analyzer – forensic tool to extract and format UFDR report insights.
-  3. GreenWipe – secure data wiping project.
+  1. Embryology AI & Incubator Monitor (BTP-Project, 28 commits) – Dual-stream hybrid CNN–Bi-LSTM & LSTM Autoencoder clinical system.
+  2. ZeroTrace® (zerotrace, 42 commits, live: zerotrace-gamma.vercel.app) – Defense-grade data sanitization & forensic recovery platform.
+  3. StudyZone Management System (20 commits) – Java 21 + Spring Boot 3.4 + Next.js 15 + PostgreSQL 16 study library operations platform.
+  4. LibraryOS (10 commits) – Multi-branch Java 21 + Spring Boot 3.4 + Next.js monolith with Docker, Prometheus, and Grafana.
+  5. RoadGuard AI (pothole-detection) – Edge YOLOv8 browser inference via ONNX Runtime Web + IndexedDB PWA.
+  6. GreenWipe (15 commits, live: greenwipe.vercel.app) – Blockchain-verified eco-friendly data erasure.
+  7. OreNexus (live: ore-nexus.vercel.app) – Autonomous manganese reserve & production intelligence.
+  8. CodeCollab – Real-time collaborative code editor with WebRTC video/audio.
 - Certifications:
-  1. AWS Solutions Architecture Virtual Experience – Forage
-  2. Web Development with Java Spring – MindLuster
-  3. Digital Strategy & Photo Editing – MindLuster
+  1. AWS Solutions Architecture Job Simulation – Forage
+  2. DevOps Pre-requisite Course – KodeKloud
+  3. Web Development with Java Spring – MindLuster
 - Achievements: Front-End Development Competition – CSJMU Kanpur
 - Strengths: Quick learner with strong ownership mindset, Good communication and teamwork, Problem-solving and analytical thinking.
 
@@ -64,17 +69,20 @@ const generateLocalFallbackAnswer = (query: string): string => {
 
   if (q.includes('skill') || q.includes('language') || q.includes('tech') || q.includes('stack') || q.includes('python') || q.includes('aws')) {
     return `Vimal's technical skills include:
-- **Languages:** Python, Java, C++, JavaScript, TypeScript
-- **Web:** HTML, CSS, REST APIs
-- **Cloud/DevOps:** AWS (EC2, IAM, S3, Lambda, VPC), Linux, Docker (basics), Git, Bash scripting
-- **Tools:** VS Code, GitHub, Postman`;
+- **Languages:** Python 3.13, Java 21, TypeScript, JavaScript, C++
+- **AI / ML & Vision:** PyTorch, ONNX Runtime, YOLOv8, OpenCV, Grad-CAM
+- **Web & Backend:** Next.js 15, React 19, Spring Boot 3.4, FastAPI, Socket.io
+- **Cloud, Data & DevOps:** PostgreSQL 16, Docker & Compose, AWS, Prometheus, Grafana, Linux, Git`;
   }
   
-  if (q.includes('project') || q.includes('habit') || q.includes('ufdr') || q.includes('greenwipe')) {
-    return `Vimal has built three key projects:
-1. **Habit Tracker App** – Productivity tool for habit management and streak tracking.
-2. **UFDR Analyzer** – Forensic tool to extract and format UFDR report insights.
-3. **GreenWipe** – Secure data wiping project.`;
+  if (q.includes('project') || q.includes('embryology') || q.includes('zerotrace') || q.includes('studyzone') || q.includes('greenwipe') || q.includes('pothole')) {
+    return `Vimal's top engineering projects include:
+1. **Embryology AI & Incubator Monitor** – Dual-stream PyTorch CNN–Bi-LSTM & LSTM Autoencoder clinical system.
+2. **ZeroTrace®** – Defense-grade data sanitization & forensic recovery platform (42 commits).
+3. **StudyZone Management System** – Java 21 + Spring Boot 3.4 + Next.js 15 + PostgreSQL 16 operations platform.
+4. **LibraryOS** – Enterprise Java 21 + Spring Boot modular monolith with Docker, Prometheus & Grafana.
+5. **RoadGuard AI** – Client-side YOLOv8 pothole detection via ONNX Runtime Web & IndexedDB PWA.
+6. **GreenWipe** – Blockchain-verified eco-friendly data erasure.`;
   }
 
   if (q.includes('education') || q.includes('college') || q.includes('cgpa') || q.includes('degree')) {
@@ -94,7 +102,7 @@ He also won recognition in the **Front-End Development Competition at CSJMU Kanp
 - **Email:** cvimal144@gmail.com
 - **Phone:** 9569944197
 - **LinkedIn:** linkedin.com/in/vimal-singh-it
-- **GitHub:** github.com/King-H-R
+- **GitHub:** github.com/vimal-singh-dev
 He is actively seeking an **internship in Software Development, Cloud, or DevOps**!`;
   }
 
