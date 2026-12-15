@@ -357,18 +357,18 @@ const App: React.FC = () => {
           <section id="hero" className="max-w-7xl mx-auto px-4 sm:px-6 min-h-[calc(100vh-8rem)] flex flex-col justify-center relative">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               
-              {/* Left Profile Info with staggered blur-in entry */}
+              {/* Left Profile Info with snappy GPU entrance */}
               <motion.div 
-                initial={{ opacity: 0, x: -30, filter: 'blur(12px)', scale: 0.98 }}
-                animate={{ opacity: 1, x: 0, filter: 'blur(0px)', scale: 1 }}
-                transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+                initial={{ opacity: 0, x: -24, scale: 0.99 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                 className="lg:col-span-7 space-y-7"
               >
                 <div className="flex flex-wrap items-center gap-2.5">
                   <motion.div 
-                    initial={{ opacity: 0, scale: 0.9, filter: 'blur(6px)' }}
-                    animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-                    transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                    initial={{ opacity: 0, scale: 0.94 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.35, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
                     className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#1c1917] border border-[#2e2a25]"
                   >
                     <span className="w-2 h-2 rounded-full bg-[#81b29a] animate-pulse" />
@@ -475,11 +475,11 @@ const App: React.FC = () => {
                 </div>
               </motion.div>
 
-              {/* Right Profile Plate with blur-in entrance & 3D hover */}
+              {/* Right Profile Plate with GPU entrance & 3D hover */}
               <motion.div 
-                initial={{ opacity: 0, x: 30, filter: 'blur(12px)', scale: 0.98 }}
-                animate={{ opacity: 1, x: 0, filter: 'blur(0px)', scale: 1 }}
-                transition={{ duration: 0.85, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                initial={{ opacity: 0, x: 24, scale: 0.99 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
                 className="lg:col-span-5 relative"
               >
                 <GlowCard 
